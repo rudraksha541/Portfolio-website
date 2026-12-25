@@ -3,7 +3,7 @@ import { ArrowDownRight, FileText } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { SocialIcon } from './Icons';
 
-export default function Hero({ onOpenResume }) {
+export default function Hero() {
   const [greetIdx, setGreetIdx] = useState(0);
   const tiltRef = useRef(null);
 
@@ -54,9 +54,14 @@ export default function Hero({ onOpenResume }) {
             <a href="#projects" className="btn btn--primary">
               View projects <ArrowDownRight size={17} />
             </a>
-            <button type="button" className="btn btn--ghost" onClick={onOpenResume}>
+            <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--ghost"
+            >
               <FileText size={16} /> Resume
-            </button>
+            </a>
           </div>
 
           <div className="hero__facts">

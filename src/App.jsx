@@ -10,7 +10,6 @@ import {
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import StatCounter from './components/StatCounter';
-import ResumeModal from './components/ResumeModal';
 import { BrandMark, SocialIcon } from './components/Icons';
 import {
   ABOUT,
@@ -35,7 +34,6 @@ export default function App() {
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [resumeOpen, setResumeOpen] = useState(false);
   const [localTime, setLocalTime] = useState('');
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [formNotice, setFormNotice] = useState('');
@@ -228,7 +226,7 @@ export default function App() {
 
       <main>
         {/* Hero */}
-        <Hero onOpenResume={() => setResumeOpen(true)} />
+        <Hero />
 
         {/* Full-Bleed Neon Lime Marquee */}
         <div className="marquee" aria-label="Technologies marquee">
@@ -470,9 +468,14 @@ export default function App() {
                 <div className="section__eyebrow">— Career &amp; Academics</div>
                 <h2 className="section__title">Work history</h2>
                 <div className="exp-header-cta">
-                  <button type="button" className="btn btn--ghost" onClick={() => setResumeOpen(true)}>
-                    <FileText size={16} /> View printable resume
-                  </button>
+                  <a
+                    href={PROFILE.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--ghost"
+                  >
+                    <FileText size={16} /> View original resume (PDF)
+                  </a>
                 </div>
               </div>
               <p className="section__lead">
@@ -731,8 +734,6 @@ export default function App() {
           </div>
         </section>
       </main>
-
-      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </>
   );
 }

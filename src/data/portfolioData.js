@@ -12,6 +12,7 @@ export const PROFILE = {
   shortLocation: 'Navi Mumbai, India',
   timezone: 'Asia/Kolkata',
   availability: 'Available for work',
+  resumeUrl: '/Rudraksha_Kambale_Resume.pdf',
   greetings: ['Hello', 'नमस्ते', 'Hola', 'こんにちは', 'Olá'],
   socials: [
     {
