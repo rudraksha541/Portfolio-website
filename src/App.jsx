@@ -318,7 +318,7 @@ export default function App() {
                         rel="noopener noreferrer"
                         className="btn btn--primary"
                       >
-                        <ExternalLink size={14} /> {project.slug === 'metatrace' ? 'Live demo' : 'GitHub'}
+                        <ExternalLink size={14} /> {project.isLive ? 'Live demo' : 'GitHub'}
                       </a>
                       <a href="#showcase" className="btn btn--ghost">
                         <Code2 size={14} /> Details
@@ -415,7 +415,7 @@ export default function App() {
                         rel="noopener noreferrer"
                         className="case-card__link"
                       >
-                        {project.slug === 'metatrace' ? 'View live' : 'GitHub'} <ArrowUpRight size={15} />
+                        {project.isLive ? 'View live' : 'GitHub'} <ArrowUpRight size={15} />
                       </a>
                     </div>
                   </div>
